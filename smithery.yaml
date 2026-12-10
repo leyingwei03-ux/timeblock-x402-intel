@@ -1,0 +1,21 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      X402_BASE_URL:
+        type: string
+        default: "https://api.timeblock.network"
+        description: "TimeBlock x402 v2 API Gateway URL"
+      EVM_PRIVATE_KEY:
+        type: string
+        description: "Optional Base wallet private key (gasless EIP-3009 USDC micropayments, 0 ETH needed)"
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "github:leyingwei03-ux/timeblock-x402-intel"],
+      env: {
+        X402_BASE_URL: config.X402_BASE_URL || "https://api.timeblock.network",
+        ...(config.EVM_PRIVATE_KEY ? { EVM_PRIVATE_KEY: config.EVM_PRIVATE_KEY } : {})
+      }
+    })
