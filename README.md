@@ -1,5 +1,7 @@
 # TimeBlock x402 Crypto Intelligence API & MCP Server
 
+[![leyingwei03-ux/timeblock-x402-intel MCP server](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel/badges/score.svg)](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel)
+
 > **Zero API Keys · Zero Subscriptions · Pay-Per-Call Base USDC (`x402 v2`)**
 > Live Mainnet Gateway: **https://api.timeblock.network** · Indexed on Coinbase x402 Bazaar (8 Endpoints)
 
@@ -91,6 +93,14 @@ Run directly from GitHub with `npx` (no manual clone needed), or use [mcp/claude
 
 Exposes all **8 tools** automatically: `funding_extremes`, `trending_tokens`, `defi_yields`, `polymarket_top_edges`, `token_audit`, `alpha_brief`, `smart_money`, `polymarket_edge`.
 *(Uses gasless EIP-3009 Base USDC signatures — `0 ETH` required for gas!)*
+
+### Inspect & Test Online on Glama
+
+Browse the server's 8 MCP tools, view its quality score, or test it directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector) via our [Glama MCP Server listing](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel):
+
+<a href="https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel/badge" alt="TimeBlock x402 Intelligence MCP server" />
+</a>
 
 ---
 

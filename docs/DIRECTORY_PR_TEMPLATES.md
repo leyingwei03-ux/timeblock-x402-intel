@@ -11,16 +11,16 @@ Copy-paste ready entries for submitting **TimeBlock x402** to MCP directories an
 
 ---
 
-## 2. Awesome MCP Servers PR (`punkpeye/awesome-mcp-servers` / `modelcontextprotocol/servers`)
+## 2. Awesome MCP Servers PR (`punkpeye/awesome-mcp-servers`)
 ```markdown
-- [timeblock-x402-intel](https://github.com/leyingwei03-ux/timeblock-x402-intel) - Zero-API-key MCP server exposing 8 live Base Mainnet x402 v2 endpoints for token rug-checks, Binance/Hyperliquid funding arb, risk-filtered DeFi yields, and Polymarket CLOB orderbook edges (gasless Base USDC micropayments).
+- [leyingwei03-ux/timeblock-x402-intel](https://github.com/leyingwei03-ux/timeblock-x402-intel) [![leyingwei03-ux/timeblock-x402-intel MCP server](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel/badges/score.svg)](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel) 📇 ☁️ 🏠 - Zero-API-key MCP server exposing 8 live Base Mainnet x402 v2 endpoints for token honeypot/rug audits, Binance vs Hyperliquid perpetual funding arbitrage, risk-filtered DeFi yields, and Polymarket CLOB orderbook edges (gasless Base USDC micropayments, two-phase SLA, free delayed demos).
 ```
 
 ---
 
-## 3. Awesome x402 / Coinbase x402 Ecosystem PR
+## 3. Awesome x402 PR (`xpaysh/awesome-x402` → `### Data & Social APIs`)
 ```markdown
-- **[TimeBlock x402](https://api.timeblock.network)** ([GitHub + MCP](https://github.com/leyingwei03-ux/timeblock-x402-intel) · [Catalog](https://api.timeblock.network/bazaar/catalog)) — 8 cross-verified crypto, DeFi, perpetual funding & Polymarket CLOB intelligence endpoints on Base Mainnet (`$0.02–$0.08` USDC/call, two-phase SLA protection, indexed on CDP Bazaar).
+- [TimeBlock x402](https://api.timeblock.network) - 8 cross-verified crypto, DeFi, perpetual funding arb & Polymarket CLOB intelligence endpoints on Base mainnet via x402 v2 ($0.02–$0.08 USDC/call, zero API keys, two-phase SLA — failed calls are never charged). Includes free 15-min delayed JSON demos, 8-tool MCP server, and OpenClaw / AgentKit / ElizaOS / Vercel AI templates. ([llms.txt](https://api.timeblock.network/llms.txt) | [OpenAPI](https://api.timeblock.network/openapi.json) | [Discovery](https://api.timeblock.network/.well-known/x402.json) | [Bazaar](https://api.timeblock.network/bazaar/catalog) | [GitHub + MCP](https://github.com/leyingwei03-ux/timeblock-x402-intel))
 ```
 
 ---
