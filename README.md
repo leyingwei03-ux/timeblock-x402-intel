@@ -1,22 +1,31 @@
 # TimeBlock x402 Crypto Intelligence API & MCP Server
 
 > **Zero API Keys · Zero Subscriptions · Pay-Per-Call Base USDC (`x402 v2`)**
-> Live Mainnet Gateway: **https://api.timeblock.network**
+> Live Mainnet Gateway: **https://api.timeblock.network** · Indexed on Coinbase x402 Bazaar (8 Endpoints)
 
-Autonomous AI trading agents shouldn't juggle 5 expensive `$99/mo` SaaS subscriptions just to check if a token is a honeypot, verify smart-money netflow, compare Polymarket CLOB odds against breaking news, or read cross-exchange funding rates.
+Autonomous AI trading agents shouldn't juggle 5 expensive `$99/mo` SaaS subscriptions just to scan trending Base/Solana tokens safely, pull cross-exchange funding arbitrage spreads, find Polymarket CLOB depth edges, or screen DeFi yields.
 
-**TimeBlock x402** aggregates and **cross-verifies 3 live independent sources per request** into strict, hallucination-free JSON — paid per call via gasless EIP-3009 USDC micropayments on Base (`eip155:8453`) through Coinbase CDP Facilitator.
+**TimeBlock x402** aggregates and **cross-verifies multiple live independent sources per request** into strict, hallucination-free JSON — paid per call via gasless EIP-3009 USDC micropayments on Base (`eip155:8453`) through Coinbase CDP Facilitator.
 
 ---
 
 ## Live Mainnet Endpoints (`https://api.timeblock.network`)
 
+### Discovery Radars (Zero-Friction & Leaderboard Scans)
 | Endpoint | Price (Base USDC) | Cross-Verified Live Sources | Best For |
 | :--- | :---: | :--- | :--- |
-| `GET /v1/intel/token-audit/:chain/:address` | **$0.03** | GoPlus Security + Honeypot.is Sim + DexScreener | Pre-trade rug-pull, honeypot, tax & LP lock screening (Base, ETH, Solana, Arbitrum, BSC, Polygon) |
+| `GET /v1/intel/funding-extremes` | **$0.02** | Binance Futures + Hyperliquid Perps | Zero-param scan of crowded longs, crowded shorts & cross-venue funding arb APR |
+| `GET /v1/intel/trending-tokens/:chain` | **$0.03** | GeckoTerminal + DexScreener Boosts + GoPlus | Live trending DEX tokens with automated rug-pull & honeypot screening (`base`, `solana`, `ethereum`, `arbitrum`, `bsc`) |
+| `GET /v1/intel/defi-yields/:chain` | **$0.03** | DefiLlama Yields (TVL ≥ `$1M`) + Chain TVL | Risk-filtered organic vs reward APY leaderboard with blue-chip protocol tiering |
+| `GET /v1/intel/polymarket-top-edges` | **$0.05** | Polymarket Gamma + Live CLOB Orderbooks | Zero-param Top 5 active prediction markets with strongest CLOB depth skew & edge |
+
+### Deep-Dive Target Audits & Alpha
+| Endpoint | Price (Base USDC) | Cross-Verified Live Sources | Best For |
+| :--- | :---: | :--- | :--- |
+| `GET /v1/intel/token-audit/:chain/:address` | **$0.03** | GoPlus Security + Honeypot.is Sim + DexScreener | Deep rug-pull, honeypot, tax, LP lock & canonical asset verification |
+| `GET /v1/intel/alpha-brief/:symbol` | **$0.05** | Binance Futures + OKX Perps + Hyperliquid Perps | 3-venue consensus price, 8h funding rate, L/S ratio & market regime |
 | `GET /v1/intel/smart-money/:chain/:address` | **$0.06** | DexScreener Multi-Pool + GeckoTerminal + GoPlus | Wash-trade filtered 24h netflow, active buyers & holder concentration |
-| `GET /v1/intel/alpha-brief/:symbol` | **$0.05** | Binance Futures + OKX Perps + Hyperliquid Perps | Consensus price, 8h funding rate, L/S ratio & market regime (`BTC`, `ETH`, `SOL`, etc.) |
-| `GET /v1/intel/polymarket-edge/:marketSlug` | **$0.08** | Polymarket Gamma + CLOB Depth + Breaking News RSS | Real-time orderbook depth skew & fair-value odds divergence |
+| `GET /v1/intel/polymarket-edge/:marketSlug` | **$0.08** | Polymarket Gamma + CLOB Depth + Breaking News RSS | Targeted market orderbook vs cross-verified news fair-probability edge |
 
 Inspect live x402 v2 Bazaar metadata anytime (free):
 ```bash
@@ -34,9 +43,9 @@ npm install
 EVM_PRIVATE_KEY=0xYOUR_BASE_AGENT_KEY npm run demo
 ```
 
-Or test the HTTP 402 quote immediately with `curl`:
+Or probe any endpoint's live x402 v2 quote immediately with `curl`:
 ```bash
-curl -i https://api.timeblock.network/v1/intel/token-audit/base/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+curl -i https://api.timeblock.network/v1/intel/funding-extremes
 ```
 
 ---
@@ -60,7 +69,7 @@ Run directly from GitHub with `npx` (no manual clone needed), or use [mcp/claude
 }
 ```
 
-Exposes 4 tools automatically: `token_audit`, `smart_money`, `alpha_brief`, `polymarket_edge`.
+Exposes all **8 tools** automatically: `funding_extremes`, `trending_tokens`, `defi_yields`, `polymarket_top_edges`, `token_audit`, `alpha_brief`, `smart_money`, `polymarket_edge`.
 *(Uses gasless EIP-3009 Base USDC signatures — `0 ETH` required for gas!)*
 
 ---

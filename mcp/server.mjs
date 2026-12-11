@@ -166,5 +166,57 @@ server.tool(
   }
 );
 
+server.tool(
+  "polymarket_top_edges",
+  "Zero-param Polymarket scanner ranking top active prediction markets by CLOB orderbook depth skew & momentum edge. $0.05 Base USDC.",
+  {
+    limit: z.number().int().min(1).max(10).optional()
+  },
+  async ({ limit }) => {
+    const q = limit ? `?limit=${limit}` : "";
+    const out = await callX402Endpoint(`/v1/intel/polymarket-top-edges${q}`);
+    return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
+  }
+);
+
+server.tool(
+  "funding_extremes",
+  "Zero-param perpetual futures funding radar across Binance + Hyperliquid (crowded longs, crowded shorts & cross-venue arb spreads). $0.02 Base USDC.",
+  {
+    limit: z.number().int().min(1).max(10).optional()
+  },
+  async ({ limit }) => {
+    const q = limit ? `?limit=${limit}` : "";
+    const out = await callX402Endpoint(`/v1/intel/funding-extremes${q}`);
+    return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
+  }
+);
+
+server.tool(
+  "trending_tokens",
+  "Live trending DEX tokens by chain (Base, Solana, ETH, Arbitrum, BSC) cross-checked with DexScreener boosts & GoPlus rug screening. $0.03 Base USDC.",
+  {
+    chain: z.enum(["base", "solana", "ethereum", "arbitrum", "bsc", "polygon"])
+  },
+  async ({ chain }) => {
+    const out = await callX402Endpoint(`/v1/intel/trending-tokens/${encodeURIComponent(chain)}`);
+    return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
+  }
+);
+
+server.tool(
+  "defi_yields",
+  "Risk-filtered DeFi yield leaderboard by chain (TVL >= $1M, outlier APYs removed, base vs reward APY split, blue-chip tiering). $0.03 Base USDC.",
+  {
+    chain: z.enum(["base", "ethereum", "arbitrum", "solana", "optimism", "polygon", "bsc"]),
+    stablecoinOnly: z.boolean().optional()
+  },
+  async ({ chain, stablecoinOnly }) => {
+    const q = stablecoinOnly ? "?stablecoinOnly=true" : "";
+    const out = await callX402Endpoint(`/v1/intel/defi-yields/${encodeURIComponent(chain)}${q}`);
+    return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }] };
+  }
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
