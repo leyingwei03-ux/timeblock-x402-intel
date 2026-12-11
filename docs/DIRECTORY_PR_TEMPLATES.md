@@ -29,5 +29,5 @@ Copy-paste ready entries for submitting **TimeBlock x402** to MCP directories an
 - **Name**: `TimeBlock x402 Crypto & Polymarket Intelligence`
 - **GitHub URL**: `https://github.com/leyingwei03-ux/timeblock-x402-intel`
 - **Homepage / Live API**: `https://api.timeblock.network`
-- **Install Command**: `npx -y github:leyingwei03-ux/timeblock-x402-intel`
+- **Install Command**: `npx -y timeblock-x402-intel`
 - **Short Pitch**: `Pay-per-call cross-verified crypto rug-checks, Binance/Hyperliquid perp funding arbitrage, risk-filtered DeFi yields & Polymarket CLOB edges via Base USDC x402 v2 (zero API keys, 8 MCP tools).`

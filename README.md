@@ -1,5 +1,6 @@
 # TimeBlock x402 Crypto Intelligence API & MCP Server
 
+[![npm version](https://img.shields.io/npm/v/timeblock-x402-intel)](https://www.npmjs.com/package/timeblock-x402-intel)
 [![leyingwei03-ux/timeblock-x402-intel MCP server](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel/badges/score.svg)](https://glama.ai/mcp/servers/leyingwei03-ux/timeblock-x402-intel)
 
 > **Zero API Keys · Zero Subscriptions · Pay-Per-Call Base USDC (`x402 v2`)**
@@ -74,14 +75,14 @@ curl -i https://api.timeblock.network/v1/intel/funding-extremes
 
 ## 1-Click MCP Integration (Claude Desktop / Cursor / OpenClaw)
 
-Run directly from GitHub with `npx` (no manual clone needed), or use [mcp/claude_desktop_config.json](./mcp/claude_desktop_config.json):
+Run directly from npm with `npx` (no manual clone needed), or use [mcp/claude_desktop_config.json](./mcp/claude_desktop_config.json):
 
 ```json
 {
   "mcpServers": {
     "timeblock-x402-intel": {
       "command": "npx",
-      "args": ["-y", "github:leyingwei03-ux/timeblock-x402-intel"],
+      "args": ["-y", "timeblock-x402-intel"],
       "env": {
         "X402_BASE_URL": "https://api.timeblock.network",
         "EVM_PRIVATE_KEY": "0xYOUR_DEDICATED_AGENT_WALLET_KEY"

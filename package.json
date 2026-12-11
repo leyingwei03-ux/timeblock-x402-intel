@@ -1,5 +1,6 @@
 {
   "name": "timeblock-x402-intel",
+  "mcpName": "io.github.leyingwei03-ux/timeblock-x402-intel",
   "version": "1.1.0",
   "description": "Zero-API-Key Crypto Intelligence, Token Rug-Check, Polymarket Odds Edge & Multi-Exchange Alpha APIs powered by x402 v2 (Base USDC) + 8-Tool MCP Server",
   "type": "module",
@@ -12,6 +13,7 @@
     "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel/issues"
   },
   "bin": {
+    "timeblock-x402-intel": "./mcp/server.mjs",
     "timeblock-x402-mcp": "./mcp/server.mjs"
   },
   "files": [
