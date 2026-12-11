@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.leyingwei03-ux/timeblock-x402-intel",
   "title": "TimeBlock x402 Crypto & Polymarket Intelligence",
-  "description": "Zero-API-key MCP server for 8 live Base Mainnet x402 v2 crypto, DeFi, perp funding arb & Polymarket CLOB intelligence endpoints.",
+  "description": "8 live Base Mainnet x402 v2 crypto, DeFi, funding arb & Polymarket CLOB intelligence MCP tools.",
   "websiteUrl": "https://api.timeblock.network",
   "repository": {
     "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel",
