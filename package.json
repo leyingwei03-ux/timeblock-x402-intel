@@ -7,14 +7,14 @@
   "homepage": "https://api.timeblock.network",
   "repository": {
     "type": "git",
-    "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel.git"
+    "url": "git+https://github.com/leyingwei03-ux/timeblock-x402-intel.git"
   },
   "bugs": {
     "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel/issues"
   },
   "bin": {
-    "timeblock-x402-intel": "./mcp/server.mjs",
-    "timeblock-x402-mcp": "./mcp/server.mjs"
+    "timeblock-x402-intel": "mcp/server.mjs",
+    "timeblock-x402-mcp": "mcp/server.mjs"
   },
   "files": [
     "mcp/",
