@@ -1,10 +1,28 @@
 {
   "name": "timeblock-x402-intel",
-  "version": "1.0.0",
-  "description": "Zero-API-Key Crypto Intelligence, Token Rug-Check, Polymarket Odds Edge & Multi-Exchange Alpha APIs powered by x402 v2 (Base USDC) + MCP Server",
+  "version": "1.1.0",
+  "description": "Zero-API-Key Crypto Intelligence, Token Rug-Check, Polymarket Odds Edge & Multi-Exchange Alpha APIs powered by x402 v2 (Base USDC) + 8-Tool MCP Server",
   "type": "module",
+  "homepage": "https://api.timeblock.network",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leyingwei03-ux/timeblock-x402-intel/issues"
+  },
   "bin": {
     "timeblock-x402-mcp": "./mcp/server.mjs"
+  },
+  "files": [
+    "mcp/",
+    "examples/",
+    "integrations/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
   },
   "scripts": {
     "demo": "tsx examples/quickstart.ts",
@@ -18,6 +36,8 @@
     "mcp",
     "ai-agents",
     "agentkit",
+    "openclaw",
+    "elizaos",
     "crypto",
     "rug-check",
     "polymarket",

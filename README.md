@@ -27,10 +27,30 @@ Autonomous AI trading agents shouldn't juggle 5 expensive `$99/mo` SaaS subscrip
 | `GET /v1/intel/smart-money/:chain/:address` | **$0.06** | DexScreener Multi-Pool + GeckoTerminal + GoPlus | Wash-trade filtered 24h netflow, active buyers & holder concentration |
 | `GET /v1/intel/polymarket-edge/:marketSlug` | **$0.08** | Polymarket Gamma + CLOB Depth + Breaking News RSS | Targeted market orderbook vs cross-verified news fair-probability edge |
 
-Inspect live x402 v2 Bazaar metadata anytime (free):
+Inspect live x402 v2 metadata or try free 15-min delayed redacted demos anytime (zero wallet required):
 ```bash
+# Developer Portal & Interactive Docs
+open https://api.timeblock.network
+
+# Free Delayed Redacted JSON Previews
+curl -s https://api.timeblock.network/v1/demo/funding-extremes | jq
+curl -s https://api.timeblock.network/v1/demo/polymarket-top-edges | jq
+
+# AI Agent Discovery Specs
+curl -s https://api.timeblock.network/llms.txt
+curl -s https://api.timeblock.network/openapi.json | jq
 curl -s https://api.timeblock.network/bazaar/catalog | jq
 ```
+
+---
+
+## Agent Framework Integrations
+
+Drop-in templates included in [`integrations/`](./integrations/):
+- **OpenClaw / Claude Code Skill**: [`integrations/openclaw/SKILL.md`](./integrations/openclaw/SKILL.md)
+- **Coinbase AgentKit ActionProvider**: [`integrations/agentkit/timeblockActionProvider.ts`](./integrations/agentkit/timeblockActionProvider.ts)
+- **ElizaOS Plugin**: [`integrations/elizaos/timeblockPlugin.ts`](./integrations/elizaos/timeblockPlugin.ts)
+- **Vercel AI SDK / LangChain Tools**: [`integrations/vercel-ai/timeblockTools.ts`](./integrations/vercel-ai/timeblockTools.ts)
 
 ---
 
