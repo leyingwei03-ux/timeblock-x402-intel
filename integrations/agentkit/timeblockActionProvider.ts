@@ -1,8 +1,8 @@
 /**
  * Coinbase AgentKit ActionProvider template for TimeBlock x402 Intelligence API.
  *
- * Uses gasless EIP-3009 Base USDC x402 v2 micropayments ($0.02-$0.08/call).
- * Zero API keys required. Two-phase SLA guarantees no charge on upstream failure.
+ * Uses gasless EIP-3009 Base USDC x402 v2 micropayments ($0.01-$0.03/call) or Prepaid API Key.
+ * Two-phase SLA guarantees no charge on upstream failure.
  */
 import crypto from "node:crypto";
 import { privateKeyToAccount } from "viem/accounts";
@@ -11,7 +11,8 @@ const DEFAULT_BASE_URL = "https://api.timeblock.network";
 const BASE_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" as const;
 
 export interface TimeBlockAgentKitConfig {
-  privateKey: `0x${string}`;
+  apiKey?: string;
+  privateKey?: `0x${string}`;
   baseUrl?: string;
   maxPriceUsdc?: number;
 }
@@ -23,6 +24,19 @@ export async function callTimeBlockX402<T = Record<string, unknown>>(
   const baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
   const url = `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
   const maxPrice = config.maxPriceUsdc ?? 0.10;
+
+  if (config.apiKey?.trim()) {
+    const res = await fetch(url, {
+      headers: { "X-API-Key": config.apiKey.trim() }
+    });
+    if (!res.ok) {
+      throw new Error(`TimeBlock API Key call failed (${res.status}): ${await res.text()}`);
+    }
+    return (await res.json()) as T;
+  }
+  if (!config.privateKey) {
+    throw new Error("Configure either apiKey (TIMEBLOCK_API_KEY) or privateKey (EVM_PRIVATE_KEY).");
+  }
 
   // Step 1: Fetch HTTP 402 quote (free, $0 cost)
   const quoteRes = await fetch(url);
@@ -113,35 +127,35 @@ export function createTimeBlockAgentKitActions(config: TimeBlockAgentKitConfig) 
     {
       name: "timeblock_funding_extremes",
       description:
-        "Scan Binance + Hyperliquid perpetual funding extremes & cross-venue arb APR ($0.02 Base USDC).",
+        "Scan Binance + Hyperliquid perpetual funding extremes & cross-venue arb APR ($0.01 Base USDC).",
       invoke: (args: { limit?: number } = {}) =>
         callTimeBlockX402(`/v1/intel/funding-extremes?limit=${args.limit ?? 5}`, config)
     },
     {
       name: "timeblock_trending_tokens",
       description:
-        "Get trending DEX tokens on base/solana/ethereum with automated GoPlus rug-pull screening ($0.03 Base USDC).",
+        "Get trending DEX tokens on base/solana/ethereum with automated GoPlus rug-pull screening ($0.02 Base USDC).",
       invoke: (args: { chain: string; limit?: number }) =>
         callTimeBlockX402(`/v1/intel/trending-tokens/${args.chain}?limit=${args.limit ?? 5}`, config)
     },
     {
       name: "timeblock_token_audit",
       description:
-        "3-source honeypot, tax, LP lock & canonical-asset security audit for a token ($0.03 Base USDC).",
+        "3-source honeypot, tax, LP lock & canonical-asset security audit for a token ($0.02 Base USDC).",
       invoke: (args: { chain: string; address: string }) =>
         callTimeBlockX402(`/v1/intel/token-audit/${args.chain}/${args.address}`, config)
     },
     {
       name: "timeblock_polymarket_top_edges",
       description:
-        "Scan Top 5 active Polymarket markets for CLOB orderbook depth-skew edges ($0.05 Base USDC).",
+        "Scan Top 5 active Polymarket markets for CLOB orderbook depth-skew edges ($0.02 Base USDC).",
       invoke: (args: { limit?: number } = {}) =>
         callTimeBlockX402(`/v1/intel/polymarket-top-edges?limit=${args.limit ?? 5}`, config)
     },
     {
       name: "timeblock_defi_yields",
       description:
-        "Risk-filtered DeFi yields (TVL >= $1M) with base vs reward APY breakdown ($0.03 Base USDC).",
+        "Risk-filtered DeFi yields (TVL >= $1M) with base vs reward APY breakdown ($0.02 Base USDC).",
       invoke: (args: { chain: string; stablecoinOnly?: boolean }) =>
         callTimeBlockX402(
           `/v1/intel/defi-yields/${args.chain}?stablecoinOnly=${Boolean(args.stablecoinOnly)}`,

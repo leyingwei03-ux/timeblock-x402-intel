@@ -9,7 +9,7 @@ export function createTimeBlockAiTools(config: TimeBlockAgentKitConfig) {
   return {
     fundingExtremes: {
       description:
-        "Scan Binance + Hyperliquid perpetual funding extremes & cross-venue arbitrage APR ($0.02 Base USDC via x402).",
+        "Scan Binance + Hyperliquid perpetual funding extremes & cross-venue arbitrage APR ($0.01 via x402 or Prepaid API Key).",
       parameters: z.object({
         limit: z.number().int().min(1).max(10).default(5)
       }),
@@ -18,7 +18,7 @@ export function createTimeBlockAiTools(config: TimeBlockAgentKitConfig) {
     },
     polymarketTopEdges: {
       description:
-        "Scan Top 5 active Polymarket markets for CLOB orderbook depth-skew edges ($0.05 Base USDC via x402).",
+        "Scan Top 5 active Polymarket markets for CLOB orderbook depth-skew edges ($0.02 via x402 or Prepaid API Key).",
       parameters: z.object({
         limit: z.number().int().min(1).max(10).default(5)
       }),
@@ -27,7 +27,7 @@ export function createTimeBlockAiTools(config: TimeBlockAgentKitConfig) {
     },
     trendingTokens: {
       description:
-        "Get trending DEX pools on base/solana/ethereum with GoPlus rug-pull screening ($0.03 Base USDC via x402).",
+        "Get trending DEX pools on base/solana/ethereum with GoPlus rug-pull screening ($0.02 via x402 or Prepaid API Key).",
       parameters: z.object({
         chain: z.enum(["base", "solana", "ethereum", "arbitrum", "bsc"]),
         limit: z.number().int().min(1).max(10).default(5)
@@ -37,7 +37,7 @@ export function createTimeBlockAiTools(config: TimeBlockAgentKitConfig) {
     },
     tokenAudit: {
       description:
-        "3-source token security, honeypot, sell-tax & LP-lock audit ($0.03 Base USDC via x402).",
+        "3-source token security, honeypot, sell-tax & LP-lock audit ($0.02 via x402 or Prepaid API Key).",
       parameters: z.object({
         chain: z.enum(["base", "ethereum", "solana", "arbitrum", "bsc", "polygon"]),
         address: z.string().min(20)
@@ -47,7 +47,7 @@ export function createTimeBlockAiTools(config: TimeBlockAgentKitConfig) {
     },
     defiYields: {
       description:
-        "Risk-filtered DeFi yields (TVL >= $1M) with organic vs reward APY split ($0.03 Base USDC via x402).",
+        "Risk-filtered DeFi yields (TVL >= $1M) with organic vs reward APY split ($0.02 via x402 or Prepaid API Key).",
       parameters: z.object({
         chain: z.enum(["base", "ethereum", "arbitrum", "solana", "optimism", "polygon", "bsc"]),
         stablecoinOnly: z.boolean().default(false)

@@ -14,6 +14,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import { z } from "zod";
 
 const BASE_URL = (process.env.X402_BASE_URL || "https://api.timeblock.network").replace(/\/$/, "");
+const API_KEY = process.env.TIMEBLOCK_API_KEY?.trim();
 const RAW_PK = process.env.EVM_PRIVATE_KEY?.trim();
 
 const EIP3009_TYPES = {
@@ -29,6 +30,16 @@ const EIP3009_TYPES = {
 
 async function callX402Endpoint(path) {
   const url = `${BASE_URL}${path}`;
+  if (API_KEY) {
+    const res = await fetch(url, { headers: { "X-API-Key": API_KEY } });
+    const remaining = res.headers.get("x-credits-remaining-usdc");
+    return {
+      status: res.status,
+      paymentRail: "prepaid-api-key",
+      ...(remaining ? { remainingCreditsUsdc: remaining } : {}),
+      data: await res.json().catch(() => null)
+    };
+  }
   const res402 = await fetch(url);
 
   if (res402.status !== 402) {
@@ -112,7 +123,7 @@ const server = new McpServer({
 
 server.tool(
   "token_audit",
-  "Cross-verified token rug-pull & honeypot audit (GoPlus + Honeypot.is + DexScreener). $0.03 Base USDC via x402 v2.",
+  "Cross-verified token rug-pull & honeypot audit (GoPlus + Honeypot.is + DexScreener). $0.02 Base USDC via x402 v2 or Prepaid API Key.",
   {
     chain: z.enum(["base", "ethereum", "solana", "arbitrum", "bsc", "polygon"]),
     address: z.string().min(10)
@@ -127,7 +138,7 @@ server.tool(
 
 server.tool(
   "smart_money",
-  "Multi-pool wash-trade-filtered smart money flow & whale accumulation (DexScreener + GeckoTerminal + GoPlus). $0.06 Base USDC.",
+  "Multi-pool wash-trade-filtered smart money flow & whale accumulation (DexScreener + GeckoTerminal + GoPlus). $0.03 Base USDC.",
   {
     chain: z.enum(["base", "ethereum", "solana", "arbitrum"]),
     address: z.string().min(10)
@@ -142,7 +153,7 @@ server.tool(
 
 server.tool(
   "polymarket_edge",
-  "Live Polymarket CLOB orderbook vs breaking news fair-probability edge detector. $0.08 Base USDC.",
+  "Live Polymarket CLOB orderbook vs breaking news fair-probability edge detector. $0.03 Base USDC.",
   {
     marketSlug: z.string().min(3)
   },
@@ -156,7 +167,7 @@ server.tool(
 
 server.tool(
   "alpha_brief",
-  "3-exchange cross-verified perp funding rate, L/S ratio & market regime (Binance + OKX + Hyperliquid). $0.05 Base USDC.",
+  "3-exchange cross-verified perp funding rate, L/S ratio & market regime (Binance + OKX + Hyperliquid). $0.02 Base USDC.",
   {
     symbol: z.string().min(1).max(16)
   },
@@ -168,7 +179,7 @@ server.tool(
 
 server.tool(
   "polymarket_top_edges",
-  "Zero-param Polymarket scanner ranking top active prediction markets by CLOB orderbook depth skew & momentum edge. $0.05 Base USDC.",
+  "Zero-param Polymarket scanner ranking top active prediction markets by CLOB orderbook depth skew & momentum edge. $0.02 Base USDC.",
   {
     limit: z.number().int().min(1).max(10).optional()
   },
@@ -181,7 +192,7 @@ server.tool(
 
 server.tool(
   "funding_extremes",
-  "Zero-param perpetual futures funding radar across Binance + Hyperliquid (crowded longs, crowded shorts & cross-venue arb spreads). $0.02 Base USDC.",
+  "Zero-param perpetual futures funding radar across Binance + Hyperliquid (crowded longs, crowded shorts & cross-venue arb spreads). $0.01 Base USDC.",
   {
     limit: z.number().int().min(1).max(10).optional()
   },
@@ -194,7 +205,7 @@ server.tool(
 
 server.tool(
   "trending_tokens",
-  "Live trending DEX tokens by chain (Base, Solana, ETH, Arbitrum, BSC) cross-checked with DexScreener boosts & GoPlus rug screening. $0.03 Base USDC.",
+  "Live trending DEX tokens by chain (Base, Solana, ETH, Arbitrum, BSC) cross-checked with DexScreener boosts & GoPlus rug screening. $0.02 Base USDC.",
   {
     chain: z.enum(["base", "solana", "ethereum", "arbitrum", "bsc", "polygon"])
   },
@@ -206,7 +217,7 @@ server.tool(
 
 server.tool(
   "defi_yields",
-  "Risk-filtered DeFi yield leaderboard by chain (TVL >= $1M, outlier APYs removed, base vs reward APY split, blue-chip tiering). $0.03 Base USDC.",
+  "Risk-filtered DeFi yield leaderboard by chain (TVL >= $1M, outlier APYs removed, base vs reward APY split, blue-chip tiering). $0.02 Base USDC.",
   {
     chain: z.enum(["base", "ethereum", "arbitrum", "solana", "optimism", "polygon", "bsc"]),
     stablecoinOnly: z.boolean().optional()
